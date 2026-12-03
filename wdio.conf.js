@@ -12,7 +12,8 @@ export const config = {
         "appium:udid": "7ff9ca8b0406",
         "appium:automationName": "UiAutomator2",
         "browserName": "Chrome",
-        "appium:ignoreHiddenApiPolicyError": true
+        "appium:ignoreHiddenApiPolicyError": true,
+        "appium:chromedriverForwardBiDi": false
     }
 ],
   port: 4723,
@@ -34,7 +35,7 @@ export const config = {
   specs: ["./test/specs/**/*.js"],
   // Patterns to exclude.
   exclude: [
-    // 'path/to/excluded/files'
+    "./test/specs/calculator.e2e.js",
   ],
   //
   // ============
@@ -116,7 +117,16 @@ export const config = {
   // Services take over a specific job you don't want to take care of. They enhance
   // your test setup with almost no effort. Unlike plugins, they don't add new
   // commands. Instead, they hook themselves up into the test process.
-  services: ["appium"],
+  services: [
+    [
+      "appium",
+      {
+        args: {
+          allowInsecure: "uiautomator2:chromedriver_autodownload"
+        }
+      }
+    ]
+  ],
   //
   // The DevTools service shows a live dashboard of your run and can record a
   // replayable trace of every test. Install @wdio/devtools-service, then add

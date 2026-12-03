@@ -3,6 +3,7 @@ import { config as baseConfig } from './wdio.conf.js'
 export const config = {
     ...baseConfig,
     specs: ['./test/specs/calculator.e2e.js'],
+    exclude: [],
     maxInstances: 1,
     capabilities: [{
         platformName: 'Android',
