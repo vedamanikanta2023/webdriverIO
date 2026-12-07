@@ -1,24 +1,22 @@
 # WebdriverIO test project
 
 This project contains end-to-end tests written with WebdriverIO 10, Mocha, and
-JavaScript. It currently tests a demo login page in Chrome on an Android phone
-and performs a basic addition in the phone's native MIUI Calculator.
+JavaScript. It tests the Vorqard Patient app and performs a basic addition in
+the phone's native MIUI Calculator.
 
 ## Project layout
 
-- `wdio.conf.js` - Web/Chrome test configuration. It connects to the configured
-  Android phone and runs the web specs.
+- `wdio.conf.js` - Native Android configuration for the Vorqard Patient app.
+- `test/specs/doctor-details.e2e.js` - Verifies doctor details in the patient
+  app.
 - `wdio.calculator.conf.js` - Native Android configuration for the Calculator
   test. It extends the main config and launches `com.miui.calculator`.
-- `test/specs/test.e2e.js` - Demo login test for
-  `https://the-internet.herokuapp.com/login`.
 - `test/specs/calculator.e2e.js` - Calculator test: enter `2 + 3` and assert
   that the display shows `5`.
-- `test/pageobjects/` - Reusable page objects for the demo login test.
 - `package.json` - WebdriverIO, Appium, and test dependencies.
 
-The Calculator spec is excluded from `wdio.conf.js` because it needs a native
-app session rather than Chrome. Run it with its own config.
+The Calculator spec is excluded from `wdio.conf.js` because it needs a
+different native app session. Run it with its own config.
 
 ## Requirements
 
@@ -26,7 +24,7 @@ app session rather than Chrome. Run it with its own config.
 - Android SDK Platform-Tools (`adb`) and a Java JDK for Appium's Android driver.
 - An Android phone connected by a USB data cable, with USB debugging enabled and
   the computer authorized on the phone.
-- Chrome for the web test and the MIUI Calculator app for the native test.
+- The Vorqard Patient app and MIUI Calculator app installed on the phone.
 
 Install the project dependencies from the project directory:
 
@@ -74,16 +72,16 @@ the test starts with an `INSTALL_GRANT_RUNTIME_PERMISSIONS` error.
 
 ## Run tests
 
-Run the web login test using the main config:
+Run the doctor-details test using the main config:
 
 ```powershell
-npm run wdio
+npx wdio run .\wdio.conf.js
 ```
 
-Run only that spec:
+Run only the doctor-details spec:
 
 ```powershell
-npm run wdio -- --spec .\test\specs\test.e2e.js
+npx wdio run .\wdio.conf.js --spec .\test\specs\doctor-details.e2e.js
 ```
 
 Run the native Calculator test using its dedicated config:
@@ -92,26 +90,22 @@ Run the native Calculator test using its dedicated config:
 npx wdio run .\wdio.calculator.conf.js
 ```
 
-To run both suites, run the web command and then the Calculator command. The
-Calculator test is a separate run because it launches a native app instead of
-Chrome.
+To run both suites, run the patient app command and then the Calculator
+command. The Calculator test is a separate run because it launches a
+different native app.
 
 ## Add and maintain tests
 
-- Add web specs under `test/specs/` and use the page objects in
-  `test/pageobjects/` for reusable page interactions.
+- Add specs under `test/specs/`.
 - Keep WebdriverIO commands asynchronous and `await` each command. Prefer
   accessible names or stable test IDs, and use WebdriverIO's auto-waiting
   assertions instead of fixed sleeps.
-- Native Android specs need a native Appium capability (no `browserName`) and
-  should be listed in `wdio.calculator.conf.js`. Keep native specs excluded
-  from the web config so they are not accidentally run in Chrome.
+- Native Android specs need a native Appium capability (no `browserName`).
+  Keep specs for other apps excluded from `wdio.conf.js` and run them with
+  their own config.
 - Calculator selectors use the MIUI Calculator resource IDs. If the app or
   device changes, inspect its accessible UI and update the selectors in
   `test/specs/calculator.e2e.js`.
-- The web login test depends on internet access to the demo site. Update its
-  page objects if the demo site's URL or controls change.
-
 ## Troubleshooting
 
 - **`Neither ANDROID_HOME nor ANDROID_SDK_ROOT ...`**: set the SDK variables
@@ -121,13 +115,6 @@ Chrome.
 - **`INSTALL_GRANT_RUNTIME_PERMISSIONS` on MIUI**: enable **USB debugging
   (Security settings)** and **Install via USB** in Developer options, then
   rerun the test.
-- **Test starts but cannot reach the login page**: check that the phone has
-  network access and can open the demo URL in Chrome.
-- **`No Chromedriver found that can automate Chrome '...'`**: the web
-  configuration enables Appium's scoped `chromedriver_autodownload` feature.
-  Keep the device's Chrome browser updated and rerun the test so Appium can
-  download and cache a matching ChromeDriver.
-
 The Calculator spec and configuration are in place, but the latest run on the
 connected phone was blocked by the MIUI permission error above. Treat it as
 unverified until WebdriverIO reports the test as passed.
