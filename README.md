@@ -9,6 +9,10 @@ the phone's native MIUI Calculator.
 - `wdio.conf.js` - Native Android configuration for the Vorqard Patient app.
 - `test/specs/doctor-details.e2e.js` - Verifies doctor details in the patient
   app.
+- `test/specs/slot-booking.e2e.js` - Verifies appointment slot selection and
+  booking in the patient app.
+- `test/pageobjects/` - Shared page objects for the patient app's home,
+  appointment, time-slot picker, and booking confirmation screens.
 - `wdio.calculator.conf.js` - Native Android configuration for the Calculator
   test. It extends the main config and launches `com.miui.calculator`.
 - `test/specs/calculator.e2e.js` - Calculator test: enter `2 + 3` and assert
@@ -72,7 +76,7 @@ the test starts with an `INSTALL_GRANT_RUNTIME_PERMISSIONS` error.
 
 ## Run tests
 
-Run the doctor-details test using the main config:
+Run the patient-app tests using the main config:
 
 ```powershell
 npx wdio run .\wdio.conf.js
@@ -82,6 +86,12 @@ Run only the doctor-details spec:
 
 ```powershell
 npx wdio run .\wdio.conf.js --spec .\test\specs\doctor-details.e2e.js
+```
+
+Run only the slot-booking spec:
+
+```powershell
+npx wdio run .\wdio.conf.js --spec .\test\specs\slot-booking.e2e.js
 ```
 
 Run the native Calculator test using its dedicated config:

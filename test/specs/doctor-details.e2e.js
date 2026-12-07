@@ -1,69 +1,31 @@
 import { expect } from '@wdio/globals';
+import patientHomePage from '../pageobjects/patient-home.page.js';
+import appointmentPage from '../pageobjects/appointment.page.js';
 
 describe('Vorqard Patient App - Doctor Details', () => {
-
     it('should display correct details for Dr. Raju', async () => {
+        await patientHomePage.ensureOnHomeScreen();
+        await expect(patientHomePage.nearbyDoctorsHeading).toBeDisplayed();
+        await expect(patientHomePage.doctorName).toBeDisplayed();
+        await expect(patientHomePage.doctorSpecialization).toBeDisplayed();
 
-        // Step 1: Verify Nearby Doctors section
-        const nearbyDoctors = await $(
-            'android=new UiSelector().text("Nearby Doctors")'
-        );
+        await patientHomePage.openDoctorAppointment();
+        await appointmentPage.waitForLoaded();
 
-        await nearbyDoctors.waitForDisplayed({ timeout: 15000 });
-        await expect(nearbyDoctors).toBeDisplayed();
-
-        // Step 2: Verify Dr. Raju is displayed
-        const doctorName = await $(
-            'android=new UiSelector().text("Dr. Raju")'
-        );
-
-        await doctorName.waitForDisplayed({ timeout: 15000 });
-        await expect(doctorName).toBeDisplayed();
-
-        // Step 3: Click Book Appointment on Dr. Raju's card
-        const doctorCard = await $(
-            'android=new UiSelector().descriptionContains("Dr. Raju, Cardiology")'
-        );
-
-        await doctorCard.waitForDisplayed({ timeout: 10000 });
-
-        const bookAppointment = await doctorCard.$('~Book\nAppointment');
-
-        await bookAppointment.waitForDisplayed({ timeout: 10000 });
-        await bookAppointment.click();
-
-        // Step 4: Verify doctor details on appointment screen
-        const details = [
-            'Dr. Raju',
-            'Cardiology',
-            'Raju Hospital',
-            'Consultation Mode',
-            'In-Person',
-            'In-Person Consultation',
-            'Select Date & Time',
-            'Consultation Fee',
-            '₹1'
+        const appointmentDetails = [
+            appointmentPage.doctorName,
+            appointmentPage.doctorSpecialization,
+            appointmentPage.hospitalName,
+            appointmentPage.consultationModeLabel,
+            appointmentPage.inPersonOption,
+            appointmentPage.inPersonConsultationLabel,
+            appointmentPage.dateAndTimeLabel,
+            appointmentPage.consultationFeeLabel,
+            appointmentPage.consultationFee
         ];
 
-        for (const detail of details) {
-
-            const matchingElements = await $$(
-                `android=new UiSelector().text("${detail}")`
-            );
-
-            if (matchingElements.length === 0) {
-                throw new Error(`No element found for "${detail}"`);
-            }
-
-            const element = matchingElements[0];
-
-            await element.waitForDisplayed({ timeout: 10000 });
-
-            await expect(element).toBeDisplayed();
-
-            console.log(`Verified: ${detail}`);
+        for (const detail of appointmentDetails) {
+            await expect(detail).toBeDisplayed();
         }
-
     });
-
 });
