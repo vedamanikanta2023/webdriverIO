@@ -1,3 +1,6 @@
+import { ReportAggregator } from "@wdio/html-reporter";
+
+let reportAggregator;
 
 export const config = {
     //
@@ -69,16 +72,39 @@ export const config = {
             }
         ]
     ],
+    reporters: [
+        "spec",
+        [
+            "html",
+            {
+                outputDir: "./reports/html-reports/",
+                filename: "report.html",
+                reportTitle: "Patient App Automation Report",
+                produceHtml: true,
+            },
+        ],
+    ],
+    onPrepare: function () {
+        reportAggregator = new ReportAggregator({
+            outputDir: "./reports/html-reports/",
+            filename: "master-report.html",
+            reportTitle: "Patient App Automation Report",
+            showInBrowser: true,
+            linkScreenshots: true,
+            collapseTests: false,
+        });
+
+        reportAggregator.clean();
+    },
+
+    onComplete: async function () {
+        await reportAggregator.createReport();
+    },
 
     //
     // Test Framework
     //
     framework: "mocha",
-
-    //
-    // Test Reporter
-    //
-    reporters: ["spec"],
 
     //
     // Mocha Configuration

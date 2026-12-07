@@ -36,7 +36,7 @@ class AppointmentPage {
     }
 
     get consultationFee() {
-        return $('android=new UiSelector().text("₹1")');
+        return $$('android=new UiSelector().text("₹1")')[0];
     }
 
     get timeSlotButton() {

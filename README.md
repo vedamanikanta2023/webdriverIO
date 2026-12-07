@@ -13,6 +13,7 @@ the phone's native MIUI Calculator.
   booking in the patient app.
 - `test/pageobjects/` - Shared page objects for the patient app's home,
   appointment, time-slot picker, and booking confirmation screens.
+- `reports/html-reports/` - Generated per-run HTML and aggregated reports.
 - `wdio.calculator.conf.js` - Native Android configuration for the Calculator
   test. It extends the main config and launches `com.miui.calculator`.
 - `test/specs/calculator.e2e.js` - Calculator test: enter `2 + 3` and assert
