@@ -4,7 +4,7 @@ class TimeSlotPickerPage {
     }
 
     get slots() {
-        return $$('//android.widget.ScrollView//android.view.ViewGroup[@content-desc]');
+        return $$('android=new UiSelector().className("android.view.ViewGroup").descriptionContains(" - ")');
     }
 
     get selectedSlot() {
@@ -12,15 +12,22 @@ class TimeSlotPickerPage {
     }
 
     async selectFirstAvailableSlot() {
-        for (const slot of await this.slots) {
+        const slots = await this.slots;
+        const slotDescriptionPattern =
+            /^\d{2}:\d{2} [AP]M - \d{2}:\d{2} [AP]M(?:, Selected for consultation)?$/;
+
+        for (const slot of slots) {
             const description = await slot.getAttribute('content-desc');
+            if (!description || !slotDescriptionPattern.test(description)) {
+                continue;
+            }
+
             const isEnabled = await slot.isEnabled();
-            const isClickable = await slot.getAttribute('clickable');
+            const clickable = await slot.getAttribute('clickable');
 
             if (
-                description &&
                 isEnabled &&
-                isClickable === 'true' &&
+                clickable === 'true' &&
                 !description.includes('Selected for consultation')
             ) {
                 await slot.click();
@@ -28,7 +35,9 @@ class TimeSlotPickerPage {
             }
         }
 
-        throw new Error('No available time slots found.');
+        throw new Error(
+            `No available time slots found among ${slots.length} matching slot controls.`
+        );
     }
 
     async confirmSelectedTimeSlot(selectedTime) {

@@ -3,10 +3,23 @@ import patientHomePage from '../pageobjects/patient-home.page.js';
 import appointmentPage from '../pageobjects/appointment.page.js';
 import timeSlotPickerPage from '../pageobjects/time-slot-picker.page.js';
 import bookingConfirmationPage from '../pageobjects/booking-confirmation.page.js';
+import { takeScreenshot } from '../utils/screenshot.js';
 
 describe('Patient App - Doctor Appointment Booking', () => {
+    // it('should select Pay at Hospital without initiating online payment', async () => {
+    //     await patientHomePage.ensureOnHomeScreen();
+    //     await patientHomePage.openDoctorAppointment();
+    //     await appointmentPage.waitForLoaded();
+
+    //     await appointmentPage.selectPayAtHospital();
+
+    //     expect(await appointmentPage.isPayAtHospitalSelected()).toBe(true);
+    //     expect(await appointmentPage.isPayOnlineSelected()).toBe(false);
+    // });
+
     it('should verify doctor details, select an available slot and confirm booking', async () => {
         await patientHomePage.ensureOnHomeScreen();
+        await takeScreenshot("Home-Screen");
         await expect(patientHomePage.nearbyDoctorsHeading).toBeDisplayed();
         await expect(patientHomePage.doctorName).toBeDisplayed();
         await expect(patientHomePage.doctorSpecialization).toBeDisplayed();
@@ -17,6 +30,8 @@ describe('Patient App - Doctor Appointment Booking', () => {
 
         await appointmentPage.openTimeSlotPicker();
         await expect(timeSlotPickerPage.heading).toBeDisplayed();
+        
+        await appointmentPage.verifySelectedDate();
 
         const selectedTime = await timeSlotPickerPage.selectFirstAvailableSlot();
         await timeSlotPickerPage.confirmSelectedTimeSlot(selectedTime);
@@ -46,5 +61,6 @@ describe('Patient App - Doctor Appointment Booking', () => {
         await expect(bookingConfirmationPage.hospitalLocation).toBeDisplayed();
         await expect(bookingConfirmationPage.consultationFee).toBeDisplayed();
         await expect(bookingConfirmationPage.paymentStatus).toBeDisplayed();
+        await takeScreenshot("Slot confirmed");
     });
 });
